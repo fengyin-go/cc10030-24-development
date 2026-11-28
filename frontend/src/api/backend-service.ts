@@ -7,8 +7,10 @@ export { moduleMeta }
 export async function listEntries(
   key: string,
   filters: Record<string, string> = {},
+  page = 1,
+  size = 20,
 ): Promise<PageResult> {
-  const query = new URLSearchParams(filters).toString()
+  const query = new URLSearchParams({ ...filters, page: String(page), size: String(size) }).toString()
   const response = await request(`/api/${key}?${query}`)
   if (!response.ok) throw new Error('业务数据读取失败')
   return await response.json()
